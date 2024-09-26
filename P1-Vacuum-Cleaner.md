@@ -2,26 +2,52 @@
 
 This wiki's page is dedicated to the first exercise of the course.
 
-
 ## Goal
 In this project, an algorithm (with *FSM*) must be developed so that a robot can access/cover all the spaces in the map of a house.
 
 The robot should be able to cover the maximum percentage of the map's area in the shortest time possible. At the end of the explanation, a video will be displayed, showing the behavior the robot has with my solution.
 
-
 ## First approach 
 
-One of the first problems that arise is that the robot does not know where it is on the map (it does not self-localize), so a *pseudo-random algorithm* needs to be implemented.
+One of the first problems that arise is that the robot does not know where it is on the map (it does not self-localize), so a *pseudo-random algorithm* must be implemented. The algorithm must follow a **F**inite **S**tate **M**achine (FSM), so its desing its the basic priority.
 
-The project is developed on the **Unibotics** platform, so there are certain tools available within it.
+### FSM
 
-## Initial Ideas
-To begin, the first thing I did was read the **help?** section of the project itself. It details several things:
+The initial diagram (as shown in the image below) had only **3 different states**. Each state makes the robot to behave in a certain way:
+* TURN: makes an spiral until it bumps with an object
+* BUMP: reduces lineal and increases angular velocities in a small period of time (random), so it re-orientates in a different direction. When the time has passed, changes state.
+* STRAIGHT: reduces angular (to 0) and increases lineal velocities in a small period of time (random), to move to another zone of the map.
+
+
+### Implementing algorithm
+The project is developed in **Unibotics** platform, so there are certain tools available within it (Gazebo, map, console and an API).
+
+To begin, the first thing I did was read the API as well as the hints given by the project itself. It detailed several things:
 
 - Functions to use: with the restriction of not being able to use *sleep* or *getPose*.
   
 - Possible implementations: it also explains two fairly useful algorithms to solve the project.
-  1. What was it???
-  2. Moving in spirals
+  1. Boustrophedon Motion (S-like shape)
+  2. Spiral Motion
 
-For now, I have chosen the second option, as (according to the help section) it yields better results.
+I have chosen the second option, as (according to the help section) it yields better results.
+
+Now, some hints are provided. The ones I implemented on my solution are:
+
+- Random Angle Generation: although it suggests two different ways, I used *Random Duration*
+
+- Spiral Movement: to obtain a spiral-like movement, there are two parameters that can be modified (*v* or *w*).
+
+### Random Duration for random angle
+
+From the beginning, I established a fixed angular velocity for the robot. Therefore, to obtain that searched pseudo-movement, I generated a random integer (*int*) between two different values. This integer represents a counter, which will be used to change state when it has certain value.
+
+Now, every time the robot had to turn, the number of iterations where the wheels obtain the velocity *w* is different.
+
+### Spiral Movement
+
+This type of movement is obtained by 
+ 1. Decreasing w, or
+ 2. Increasing v
+
+The one used is '**2**', as not only the robot follows a spiral path, but (after some experiments, discovered) it also increases the velocity with which it makes it. This idea is what guided me when choosing between both, as the program should be as fast as possible.
