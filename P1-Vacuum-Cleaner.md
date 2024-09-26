@@ -9,7 +9,7 @@ The robot should be able to cover the maximum percentage of the map's area in th
 
 ## First approach 
 
-One of the first problems that arise is that the robot does not know where it is on the map (it does not self-localize), so a *pseudo-random algorithm* must be implemented. The algorithm must follow a **F**inite **S**tate **M**achine (FSM), so its desing its the basic priority.
+One of the first problems that arise is that the robot does not know where it is on the map (it does not self-localize), so a *pseudo-random algorithm* must be implemented. The algorithm must follow a **F**inite **S**tate **M**achine (FSM), so its desing is the basic priority.
 
 ### FSM
 
@@ -21,7 +21,7 @@ The initial diagram (as shown in the image below) had only **3 different states*
 ![](https://github.com/urjc-docencia-robotica-movil/blog-robotica-movil-24-25-vtpascual2021/blob/main/p1_images/FSM_1.svg)
 
 ### Implementing algorithm
-The project is developed in **Unibotics** platform, so there are certain tools available within it (Gazebo, map, console and an API).
+The project is developed in **Unibotics** platform, so there are certain tools available within (Gazebo, map, console and an API).
 
 To begin, the first thing I did was read the API as well as the hints given by the project itself. It detailed several things:
 
@@ -41,7 +41,8 @@ Now, some hints are provided. The ones I implemented on my solution are:
 
 ### Random Duration for random angle
 
-From the beginning, I established a fixed angular velocity for the robot. Therefore, to obtain that searched pseudo-movement, I generated a random integer (*int*) between two different values. This integer represents a counter, which will be used to change state when it has certain value.
+Implemented on state **BUMP**.
+From the beginning, I established a fixed angular velocity for the robot. Therefore, to obtain that searched pseudo-movement, I generated a random integer (*int*) between two different values. This integer represents a counter, which will be used to change state (**STRAIGHT**) when it has a certain value.
 
 Now, every time the robot had to turn, the number of iterations where the wheels obtain the velocity *w* is different.
 
@@ -52,3 +53,11 @@ This type of movement is obtained by
  2. Increasing v
 
 The one used is '**2**', as not only the robot follows a spiral path, but (after some experiments, discovered) it also increases the velocity with which it makes it. This idea is what guided me when choosing between both, as the program should be as fast as possible.
+
+### Choosing values
+
+```
+```
+## FIRST RESULTS
+
+This basic (but efficient) way of approaching the problem got very good results. However, it lasted too much doing the very first spiral even though it did not covered the whole space. Also, one of the main problems was it getting stuck (next to/behind the table, corners, etc)
