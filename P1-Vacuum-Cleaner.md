@@ -18,6 +18,7 @@ The initial diagram (as shown in the image below) had only **3 different states*
 * BUMP: reduces lineal and increases angular velocities in a small period of time (random), so it re-orientates in a different direction. When the time has passed, changes state.
 * STRAIGHT: reduces angular (to 0) and increases lineal velocities in a small period of time (random), to move to another zone of the map.
 
+![](https://github.com/urjc-docencia-robotica-movil/blog-robotica-movil-24-25-vtpascual2021/blob/main/p1_images/FSM_1.svg)
 
 ### Implementing algorithm
 The project is developed in **Unibotics** platform, so there are certain tools available within it (Gazebo, map, console and an API).
