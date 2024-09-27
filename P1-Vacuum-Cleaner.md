@@ -56,8 +56,29 @@ The one used is '**2**', as not only the robot follows a spiral path, but (after
 
 ### Choosing values
 
-```
-```
+The values to be chosen are the velocities (lineal and angular) and the range values for the random number (responsible of the amount of iterations in each state).
+
+The first tries, had a small range of values, this caused:
+- Small displacement in **STRAIGHT** state, making the robot sweep the same zone for large periods of time
+- Very few iterations when in **BUMP** state, so when bumping, it lasted long in that same state.
+
+Therefore, my first thought was, what would happen if the random values' range was bigger. The result was way better. However, in the majority of the experiments, the robot got stuck in the *world's dining table*
+
+![](https://github.com/urjc-docencia-robotica-movil/blog-robotica-movil-24-25-vtpascual2021/blob/main/p1_images/table_stuck(1).png)
+
+I tried assigning bigger *angular vel* values in **BUMP** state. However, I arrived to the conclusion the following conclusion: the problem was not the velocity, but the number of iterations in that state. As the **STRAIGHT** state also depended on the number of iterations, and they fitted well with the behavior I wanted, I subtracted a constant number to the number of iterations in **BUMP STATE**.
+
+This showed very good results!!
+
+![](https://github.com/urjc-docencia-robotica-movil/blog-robotica-movil-24-25-vtpascual2021/blob/main/p1_images/navigate_table(2).png)
+
+Now, the robot could navigate inside small places such as under the table, so there was now no need to use (i.e.) the laser to avoid those zones.
+
+However, it still got stuck sometimes in places like the floor plan corners.
+
+![](https://github.com/urjc-docencia-robotica-movil/blog-robotica-movil-24-25-vtpascual2021/blob/main/p1_images/corner_stuck(3).png)
+
+
 ## FIRST RESULTS
 
 This basic (but efficient) way of approaching the problem got very good results. However, it lasted too much doing the very first spiral even though it did not covered the whole space. Also, one of the main problems was it getting stuck (next to/behind the table, corners, etc)
