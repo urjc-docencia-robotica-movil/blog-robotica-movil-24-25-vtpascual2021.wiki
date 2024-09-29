@@ -117,3 +117,4 @@ Finally, to polish the execution and make it faster, the *v* velocity in **STRAI
 
 
 # Execution's Video
+Click [here](https://drive.google.com/file/d/10I43dUskele78Z7Tb0C3b1ly-yVBcUsm/view?usp=drive_link) to see the video in Google Drive
