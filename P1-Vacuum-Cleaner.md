@@ -7,13 +7,13 @@ The robot should be able to cover the maximum percentage of the map's area in th
 
 # First approach 
 
-One of the first problems that arise is that the robot does not know where it is on the map (it does not self-localize), so a *pseudo-random algorithm* must be implemented. The algorithm must follow a **F**inite **S**tate **M**achine (FSM), so its desing is the basic priority.
+One of the first problems that arise is that the robot does not know where it is on the map (it does not self-localize), so a *pseudo-random algorithm* must be implemented. The algorithm must follow a **F**inite **S**tate **M**achine (FSM), so its design is the basic priority.
 
 ## FSM
 
-The initial diagram (as shown in the image below) had only **3 different states**. Each state makes the robot to behave in a certain way:
-* TURN: makes an spiral until it bumps with an object
-* BUMP: reduces lineal and increases angular velocities in a small period of time (random), so it re-orientates in a different direction. When the time has passed, changes state.
+The initial diagram (as shown in the image below) had only **3 different states**. Each state made the robot to behave in a certain way:
+* TURN: makes a spiral until it bumps with an object
+* BUMP: reduces lineal and increases angular velocities in a small period of time (random), so it re-orientates in a different direction. When the time has passed, it changes state.
 * STRAIGHT: reduces angular (to 0) and increases lineal velocities in a small period of time (random), to move to another zone of the map.
 
 ![](https://github.com/urjc-docencia-robotica-movil/blog-robotica-movil-24-25-vtpascual2021/blob/main/p1_images/FSM_1.svg)
@@ -25,7 +25,7 @@ When in **BUMP** state, the direction chosen to rotate is:
 - If it **hits** it's **right** side, **rotates** to the **left** (negative angular velocity)
 - If it **hits** it's **center**, the direction of the turn is chosen randomly.
 
-## Implementing algorithm
+## Implementing the algorithm
 The project is developed in **Unibotics** platform, so there are certain tools available within (Gazebo, map, console and an API).
 
 To begin, the first thing I did was read the API as well as the hints given by the project itself. It detailed several things:
@@ -67,11 +67,11 @@ The first tries had a small range of values, this caused:
 - Small displacement in **STRAIGHT** state, making the robot sweep the same zone for large periods of time
 - Very few iterations when in **BUMP** state, so it lasted long in that same state.
 
-Therefore, my first thought was, what would happen if the random values' range was bigger. The result was way better. However, in the majority of the experiments, the robot got stuck in the '*world's dining table*'.
+Therefore, my first thought was what would happen if the random values' range was bigger. The result was way better. However, in the majority of the experiments the robot got stuck in the '*world's dining table*'.
 
 ![](https://github.com/urjc-docencia-robotica-movil/blog-robotica-movil-24-25-vtpascual2021/blob/main/p1_images/table_stuck(1).png)
 
-I tried assigning bigger *w* values in **BUMP** state. However, I arrived to the following conclusion: the problem was not the velocity, but the number of iterations in that state. As the **STRAIGHT** state also depended on the number of iterations, and they fitted well with the behavior I wanted, I subtracted a constant number to the number of iterations in **BUMP STATE**.
+I tried assigning bigger *w* values in **BUMP** state. However, I arrived to the following conclusion: the problem was not the velocity, but the number of iterations in that state. As the **STRAIGHT** state also depended on the number of iterations and they fitted well with the behavior I wanted, I subtracted a constant number to the number of iterations in **BUMP STATE**.
 
 This showed very good results!!
 
@@ -93,7 +93,7 @@ But sometimes it got stuck, this solution was not the optimal.
 
 # Second Approach
 
-After proposing different solutions, I arrived to the conclusion that with the actual **FSM** I could not solve the problem of the robot getting stuck in every possible situation. Meaning, another state was needed.
+After proposing different solutions, I arrived to the conclusion that with the actual **FSM** I could not solve the problem of the robot getting stuck in every possible situation. Meaning another state was needed.
 
 ## Final FSM
 
