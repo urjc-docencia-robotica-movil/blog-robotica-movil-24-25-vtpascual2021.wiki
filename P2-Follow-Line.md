@@ -20,12 +20,11 @@ The controller is made up of 3 components:
 
 Each of this three components is represented by a **gain** (*K*), multiplied by the error. Follows the formula:
 
-[IMAGEN FORMULA]
+![](https://github.com/urjc-docencia-robotica-movil/blog-robotica-movil-24-25-vtpascual2021/blob/main/p2_images/pid_formula.png)
 
 The gains are obtained by *trial-error* method. 
 
 ## First trials
-
 
 On this first approach, I set it as a **PD controller**, leaving out the integral part. This is because it is really sensitive and difficult to work with, as well as not always necessary. Therefore, I wanted to first see how it worked without it.
 
