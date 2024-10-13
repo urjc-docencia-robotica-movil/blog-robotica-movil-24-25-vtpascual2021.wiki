@@ -3,7 +3,7 @@ This wiki's page is dedicated to the second exercise of the course.
 # Goal
 This project's goal is to implement a **follow-line algorithm** with a **controller** for a race car.
 
-The car should go around the path in the lowest time possible. There are different circuits (x in total), each of them with its own difficulties.
+The car should go around the path in the lowest time possible. There are different circuits (4 in total), each of them with its own difficulties.
 
 *NOTE:* the implementation's video at the end of this page shows the performance of the car in the **simple world**.
 
@@ -90,3 +90,12 @@ After increasing the velocity, something occurred: an offset appeared after maki
 On the first trial, with a very **small** integration gain (**Ki**), it took the car less than half the time to complete one lap. In other words, it was a success.
 
 ![](https://github.com/urjc-docencia-robotica-movil/blog-robotica-movil-24-25-vtpascual2021/blob/main/p2_images/pid_controller.png)
+
+# Loosing path
+
+When loosing the line, the car makes a recovery maneuver. It enters in **Lost** state, where for 30 iterations, has a constant linear and angular velocity.
+Click [here](https://drive.google.com/file/d/1lwVPqc6qoSkisnE6z4MdZOKntdqtyPTo/view?usp=sharing) to see the video in Google Drive of a complete lap where it has lost the line at some point.
+
+# Execution's video
+
+Click [here](https://drive.google.com/file/d/1ANuAekXW97l6wckJ1muW0UWIz_4SH4V0/view?usp=sharing) to see the video in Google Drive where it never enters in *lost* state.
