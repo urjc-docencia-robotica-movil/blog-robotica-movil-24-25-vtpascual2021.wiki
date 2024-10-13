@@ -94,6 +94,7 @@ On the first trial, with a very **small** integration gain (**Ki**), it took the
 # Loosing path
 
 When loosing the line, the car makes a recovery maneuver. It enters in **Lost** state, where for 30 iterations, has a constant linear and angular velocity.
+
 Click [here](https://drive.google.com/file/d/1lwVPqc6qoSkisnE6z4MdZOKntdqtyPTo/view?usp=sharing) to see the video in Google Drive of a complete lap where it has lost the line at some point.
 
 # Execution's video
