@@ -11,4 +11,7 @@ Here are all the links to each explanation.
 
 [P2 - Follow Line](https://github.com/urjc-docencia-robotica-movil/blog-robotica-movil-24-25-vtpascual2021/wiki/P2-Follow-Line)
 
+
+[P3 - Obstacle Avoidance](https://github.com/urjc-docencia-robotica-movil/blog-robotica-movil-24-25-vtpascual2021/wiki/P3-Obstacle-Avoidance)
+
 *Note: links will be uploaded over time*
