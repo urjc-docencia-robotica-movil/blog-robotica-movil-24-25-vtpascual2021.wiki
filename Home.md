@@ -14,4 +14,7 @@ Here are all the links to each explanation.
 
 [P3 - Obstacle Avoidance](https://github.com/urjc-docencia-robotica-movil/blog-robotica-movil-24-25-vtpascual2021/wiki/P3-Obstacle-Avoidance)
 
+
+[P4 - Global Navigation](https://github.com/urjc-docencia-robotica-movil/blog-robotica-movil-24-25-vtpascual2021/wiki/P4-Global-Navigation)
+
 *Note: links will be uploaded over time*
