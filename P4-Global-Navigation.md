@@ -6,7 +6,7 @@ This project's goal is to implement a **global navigation algorithm** based on *
 
 To visualize it, a car should move "*autonomously* " between commanded targets thanks to the algorithm.
 
-> **Note** : the implementation's execution video is at the [end]() of this page.
+> **Note** : the implementation's execution video is at the [end](https://github.com/urjc-docencia-robotica-movil/blog-robotica-movil-24-25-vtpascual2021/wiki/P4-Global-Navigation#executions-video) of this page.
 
 # Gradient Path Planning
 
