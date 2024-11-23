@@ -79,3 +79,12 @@ To make the robot advance towards the target, the nearest cell with the lowest c
 
 To obtain the relative angle, the arc-tangent is calculated, based on the **world coordinates** of the cell and the robot. 
 
+Two conditions were checked in each iteration:
+
+- Has the robot arrived to its destination? (*world coordinates*), in case this condition was not fulfilled:
+
+- Has the robot arrived to the next target with lowest cost? (*map coordinates*)
+
+# Execution's video
+
+Click [here]() to see the program's execution in Google Drive.
