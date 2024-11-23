@@ -87,4 +87,4 @@ Two conditions were checked in each iteration:
 
 # Execution's video
 
-Click [here]() to see the program's execution in Google Drive.
+Click [here](https://drive.google.com/file/d/1ZiP2kb74Am789ClnHHfJfQ4KdJTCC-uE/view?usp=sharing) to see the program's execution in Google Drive.
