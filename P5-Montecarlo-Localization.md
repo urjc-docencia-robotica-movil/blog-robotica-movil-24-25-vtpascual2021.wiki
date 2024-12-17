@@ -45,4 +45,4 @@ Later, I tried operating directly with vectors inside the function (with the *nu
 
 Therefore, the first option is the one finally used. However, to make it fancier, the loop is called inside the method, returning an array with the laser measurements for each particle.
 
-- The **weigth** is calculated. A method is coded, where two input args are accepted: real laser measurements and observed measures. It returns an array with the weight corresponding to each particle.
+- The **weight** is calculated. A method is coded, where two input args are accepted: real laser measurements and observed measures. It returns an array with the weight corresponding to each particle.
