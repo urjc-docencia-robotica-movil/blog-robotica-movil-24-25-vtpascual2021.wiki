@@ -74,7 +74,7 @@ However, this seemed a bad approximation and also it did not resolve a very impo
 - The **resampling** is made. The goal of resampling is to obtain the particle that best fits the real robot location. The logic inside the method is done with the **Roulette Algorithm**:
 
 1. The cumulative sum of the particle weights is calculated. Easily done with the numpy function 'cumsum()'.
-2. The biggest value of the sum noted. This value matches with the last value in the array, as it is the logic of a cumulative sum.
+2. The biggest value of the sum is noted. This value matches with the last value in the array, as it is the logic of a cumulative sum.
 3. A random value in a uniform distribution (between 0 and 1) is obtained and multiplied by the previous number ('max_val') so it scaled.
 4. The particle that has the value in the cumulative sum nearer is inserted in the new set of particles. 
 
@@ -88,7 +88,7 @@ Although far away from the searched position, it did converged. To make it conve
 
 ![](https://github.com/urjc-docencia-robotica-movil/blog-robotica-movil-24-25-vtpascual2021/blob/main/p5_images/primera_converge.png)
 
-As I saw a big improvement, the number of laser beams was now raised from 6 to 8 and the number. However, the number of operations needed now was too big for the process to do in only one iteration. This made each iteration too long:
+As I saw a big improvement, the number of laser beams was now raised from 6 to 8. However, the number of operations needed now was too big for the process to do in only one iteration. This made each iteration too long:
 
 ![](https://github.com/urjc-docencia-robotica-movil/blog-robotica-movil-24-25-vtpascual2021/blob/main/p5_images/tiempos_conv_en_dos.png)
 
