@@ -30,7 +30,7 @@ However, after thinking it through, the noise addition was not needed. It made t
 ---
 
 ## Particle Propagation
-The propagation method implements easy operations the obtain the increments. This was calculated by doing the difference between the previous odometry values and the actual ones. The value obtained was then added some *Gaussian Noise* 
+The propagation method implements easy operations the obtain the increments. They are calculated by doing the difference between the previous odometry values and the actual ones. The value obtained was then added some *Gaussian Noise* 
 
 > [!NOTE]
 > The Gaussian Value added here is also called *Thermal Noise*. It is used to add randomness to the particles and avoid early convergences in the algorithm
