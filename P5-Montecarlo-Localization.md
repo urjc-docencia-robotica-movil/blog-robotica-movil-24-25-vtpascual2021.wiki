@@ -43,7 +43,7 @@ This part of the algorithm has different subsections:
 - A **virtual laser** is calculated. It contains the supposed laser measurements of each particle. They are used to simulate the 'observed' laser beams. To obtain them, a technique called 'Ray-tracing' is applied. 
 
 With the documentation, a method to obtain the virtual distance of a single particle is given. 
-I modified it, so it could process a set of particles. Different approachs were tried out:
+I modified it, so it could process a set of particles. Different approaches were tried out:
 
 1. First, a for loop inside the 'main' while loop. This loop called the method for every particle, storing its return value in an array. Thinking how it could be improved, it only occurred to me doing it with vector operations:
 
@@ -51,13 +51,13 @@ I modified it, so it could process a set of particles. Different approachs were 
 
 Therefore, the first option is the one finally used. To make it fancier, the *for loop* is called inside the method (' *get_virtual_laser()* ' ), returning an array with the laser measurements for each particle. However, I had some problems when managing the index of the array in the function ' *virtual_laser_beam* ', which works in map coordinates. I added a new condition which prevented the array to analyze invalid positions by returning a INVALID_POS value to its caller method. There, when processing a INVALID_POS case, it assigned a very high value for the distance to the equivalent world coordinates, preventing the assignation of high weights to those cells.
 
-- The **weight** is calculated. A method is programmed, where two input arguments are accepted: real laser measurements and observed measures. It returns an array with the weight corresponding to each particle. To do so, the **Manhattan Distance** was obtained for every laser measure for each particle.
+- The **weight** is calculated. A method is programmed, where two input arguments are accepted: real laser measurements and observed measures. It returns an array with the weight corresponding to each particle. To do so, the **Manhattan Distance** was obtained for each particle.
 
-Example, 300 particles in total and 3 laser beams makes up to 900 measures. The for every particle, the mean value between the three lasers is obtained, to represent the distance with a float type of data so it can be compared to the other particles.
+Example, 300 particles in total and 3 laser beams makes up to 900 measures. Then, for every particle, the mean value between the three lasers is obtained, to represent the distance with a float type of data so it can be compared to the other particles.
 
 Once the return values are returned, they are stacked (numpy function ' *column_stack* ' ) to the array containing the particles, so they could be visualized.
 
-Aomw errors were found when implementing this method. First of all, the distances assigned in the previous phase (particles found out of map bounds) were so high that it made the operations impossible to be calculated. Depending on the execution, two errors appeared: the sum was infinite (too high values) ...
+Some errors were found when implementing this method. First of all, the distances assigned in the previous phase (particles found out of map bounds) were so high that it made the operations impossible to be calculated. Depending on the execution, two errors appeared: the sum was infinite (too high values) ...
 
 ![](https://github.com/urjc-docencia-robotica-movil/blog-robotica-movil-24-25-vtpascual2021/blob/main/p5_images/weight_inf.png)
 
