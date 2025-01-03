@@ -7,8 +7,8 @@ The goal of this project is to implement a Local Navigation system using VFF.
 VFF or Virtual Force Field is a local navigation algorithm. In this exercise it is used to guide a race car along a circuit while avoiding obstacles near it.
 
 To achieve this two vectors are defined:
-- **Attraction vector** : points to the target
-- **Repuslive vector** : points to the opposite direction of nearest obstacles
+- **Attractive vector** : points to the target
+- **Repuslive vector** : points to the opposite direction of nearest obstacle
 
 By combining both of them with a weighted vectorial sum, the direction to which the robot has to move is obtained (**Total force**).
 
@@ -18,7 +18,7 @@ The *weights* or *scale factors* are alpha and beta in the following equation:
 
 However, due to the forces being vectorial, each of the weights has **two different components**:
 
-<img src="https://github.com/user-attachments/assets/ed5d79ac-9284-401d-9000-ad9c2ce7f1d2" width="200">
+<img src="https://github.com/user-attachments/assets/9df1fb9c-7372-4ab9-a68d-bd30f670b646" width="200">
 
 # Defining forces
 
@@ -30,7 +30,7 @@ It is obtained from the distances to the objects nearby and the scale factor. Th
 
 Firstly, laser data is parsed, returning 2 arrays with values for each measure: one for the coordinates and one for the distance to each coordinate
 
-Secondly, a list (of 180 elements) is created. In this list, each element contains a pair of values (x, y), result of doing an operation involving both the distance and coordinates obtained in the previous step. They represent the individual (repulsive) force each point in the laser range makes on the car. Many different ways of how the forces affect the car exist. They depend on how the distance is treated. I tried two:
+Secondly, a list (of 180 elements) is created. In this list, each element contains a pair of values (x, y), result of doing an operation involving both the distance and coordinates obtained in the previous step. They represent the individual (repulsive) force each point in the laser range makes on the car. Many different implementations on ways of how the forces affect the car exist (they depend on how the distance is treated). I tried two:
 
 1. Force depends on the inverse of the distance
 
@@ -40,7 +40,7 @@ In both approaches, when closer to the obstacle, the resulting *individual* forc
 
 <img src="https://github.com/user-attachments/assets/24696b0e-396f-41e7-b74e-4ae179dee481" width="400">
 
-Although, in the previous graph not a big difference is observed, in practice, the purely inverse approach presented a more abrupt reaction when an obstacle was too close. This made the car take more ' *dangerous* ' turns, sometimes resulting in a crash.
+Although in the previous graph not a big difference is observed, in practice, the purely inverse approach presented a more abrupt reaction when an obstacle was too close. This made the car take more ' *dangerous* ' turns, sometimes resulting in a crash.
 
 As a single repulsive vector is needed, once every force is in the list, their mean is returned.
 
@@ -75,6 +75,14 @@ Even so, the problem was still the same. At this point I started focusing on the
 
 Once this was implemented, the turn was not so sudden. Next, only the scaling factors (alpha and beta) were changed in order to get the desired turn. 
 
+### Oscillatory movements
+
+The car, although it completed the lap, oscillated at some points of the circuit, specially after a curve. After some changes in values, I discovered that this happened because the car took high w values (following the curve) but the linear velocity stayed the same. Therefore, if incremented v, theoretically, the oscillations would be reduced. 
+
+Nevertheless, another problem arose: for big v (necessary to reduce oscillations) the algorithm had no time to avoid obstacles which were close to targets. Therefore, the solution implemented is to apply v proportionally to the distance to the target. This helped with the problem mentioned as, when the car is getting closer to the target, v gets smaller.
+
+> [!NOTE]
+> When testing this proportional v, sometimes, when the distance to the target was too big, v was assigned also very big values. this made the car to have trouble avoiding obstacles which were **not close** to targets. This is why a clamping has been also implemented here.
 
 # Execution Video
 Click [here](https://drive.google.com/file/d/1E2HzmhC9KAD33EN7COn3UIdU3FmuOuQd/view?usp=sharing) to see the program's execution in Google Drive.
